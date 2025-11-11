@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Cathy!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.5s ease;
+        }
+        
+        h1 {
+            color: #6a89cc;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7d7d7d;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .emoji {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #6a89cc, #4a69bd);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 137, 204, 0.4);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(106, 137, 204, 0.6);
+        }
+        
+        .message {
+            display: none;
+            margin-top: 35px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            animation: fadeIn 1s ease;
+            border: 2px dashed #6a89cc;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message h2 {
+            color: #6a89cc;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .message p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .apology {
+            background-color: rgba(255, 107, 107, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .call-question {
+            margin-top: 25px;
+            font-size: 1.4rem;
+            color: #4a69bd;
+            font-weight: bold;
+            background: rgba(106, 137, 204, 0.1);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .call-question:hover {
+            transform: scale(1.05);
+            background: rgba(106, 137, 204, 0.2);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #f6b93b;
+            border-radius: 50%;
+            animation: confetti-fall 5s linear forwards;
+            z-index: 1;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .bubbles {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: bubble-rise 15s infinite ease-in;
+        }
+        
+        .bubble:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .bubble:nth-child(2) {
+            left: 20%;
+            animation-delay: 2s;
+            width: 35px;
+            height: 35px;
+        }
+        
+        .bubble:nth-child(3) {
+            left: 35%;
+            animation-delay: 4s;
+            width: 25px;
+            height: 25px;
+        }
+        
+        .bubble:nth-child(4) {
+            left: 50%;
+            animation-delay: 1s;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .bubble:nth-child(5) {
+            left: 65%;
+            animation-delay: 5s;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .bubble:nth-child(6) {
+            left: 80%;
+            animation-delay: 3s;
+            width: 35px;
+            height: 35px;
+        }
+        
+        .bubble:nth-child(7) {
+            left: 90%;
+            animation-delay: 6s;
+            width: 25px;
+            height: 25px;
+        }
+        
+        @keyframes bubble-rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(100px);
+            }
+            100% {
+                bottom: 1080px;
+                transform: translateX(-100px);
+            }
+        }
+        
+        .footer {
+            margin-top: 25px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            color: #4a69bd;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <div class="container">
+        <h1>Hey Cathy! 👋</h1>
+        <p class="subtitle">I made something just for you</p>
+        
+        <div class="emoji">😊</div>
+        
+        <p>Ready for a little surprise?</p>
+        <button class="btn" id="clickMeBtn">Click Me!</button>
+        
+        <div class="message" id="specialMessage">
+            <h2>Long Time No See! 🕒</h2>
+            
+            <div class="apology">
+                <p>Ntse kele busy sorry for going awol eish, but hey i believe o good right</p>
+            </div>
+            
+            <p>Hope you're doing amazing! Just wanted to reach out and say hi. 😊</p>
+            
+            <div class="call-question" id="callQuestion">Can I call? 📞</div>
+        </div>
+        
+        <div class="footer">
+            Made by Oats with ❤️
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('clickMeBtn').addEventListener('click', function() {
+            // Show the message
+            document.getElementById('specialMessage').style.display = 'block';
+            
+            // Change button text and style
+            this.textContent = "Message Sent! 🎉";
+            this.disabled = true;
+            this.style.background = "linear-gradient(to right, #78e08f, #38ada9)";
+            
+            // Change emoji
+            document.querySelector('.emoji').textContent = "🎉";
+            
+            // Create confetti
+            createConfetti();
+            
+            // Add a subtle container animation
+            document.querySelector('.container').style.transform = 'scale(1.03)';
+            setTimeout(() => {
+                document.querySelector('.container').style.transform = 'scale(1)';
+            }, 300);
+        });
+        
+        document.getElementById('callQuestion').addEventListener('click', function() {
+            this.innerHTML = "Call anytime! 📞💬";
+            this.style.background = "linear-gradient(to right, #78e08f, #38ada9)";
+            this.style.color = "white";
+        });
+        
+        function createConfetti() {
+            const colors = ['#f6b93b', '#e55039', '#4a69bd', '#78e08f', '#8e44ad'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                confetti.style.animationDelay = (Math.random() * 2) + 's';
+                confetti.style.width = (Math.random() * 10 + 8) + 'px';
+                confetti.style.height = (Math.random() * 10 + 8) + 'px';
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation completes
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+    </script>
+</body>
+</html>
